@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Tester | Hamza Satti</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#060d19;
+ color:#eaf4ff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ padding:20px 14px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.screen{
+ display:none;
+ width:100%;
+ max-width:680px;
+ margin:auto;
+}
+
+.screen.active{display:block}
+
+.panel{
+ background:#101d32;
+ border:1px solid #214668;
+ border-radius:17px;
+ padding:25px;
+ box-shadow:0 0 30px #00cfff12;
+}
+
+.center{text-align:center}
+
+.logo{
+ font-size:65px;
+ filter:drop-shadow(0 0 15px #00dfff);
+ margin-bottom:10px;
+}
+
+h1{
+ color:#42dfff;
+ letter-spacing:3px;
+ font-size:29px;
+ text-shadow:0 0 15px #00cfff;
+}
+
+.subtitle{
+ color:#91abc8;
+ font-size:13px;
+ letter-spacing:2px;
+ line-height:1.7;
+}
+
+.credit{
+ color:#42dfff;
+ font-size:16px;
+ letter-spacing:2px;
+ font-weight:bold;
+ margin:20px 0;
+}
+
+h2{
+ color:#42dfff;
+ font-size:18px;
+ letter-spacing:2px;
+}
+
+.about{
+ background:#091729;
+ border:1px solid #1d4666;
+ border-radius:10px;
+ padding:18px;
+ color:#b7cce1;
+ font-size:14px;
+ line-height:1.8;
+ text-align:left;
+ margin:20px 0;
+}
+
+.features{
+ text-align:left;
+ color:#9ec5e2;
+ font-size:13px;
+ line-height:2;
+}
+
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(90deg,#087da9,#164caa);
+ color:white;
+ padding:15px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+button:hover{filter:brightness(1.25)}
+
+.main-button{
+ width:100%;
+ margin-top:15px;
+ font-size:15px;
+ box-shadow:0 0 15px #008dff33;
+}
+
+.footer{
+ text-align:center;
+ color:#42dfff;
+ font-size:12px;
+ letter-spacing:2px;
+ line-height:1.8;
+ margin-top:20px;
+}
+
+label{
+ display:block;
+ color:#a9c5e0;
+ font-size:13px;
+ margin-bottom:10px;
+}
+
+.inputbox{
+ display:flex;
+ gap:8px;
+}
+
+input{
+ flex:1;
+ min-width:0;
+ padding:15px;
+ background:#071426;
+ border:1px solid #285477;
+ border-radius:8px;
+ color:white;
+ font-size:16px;
+ outline:none;
+}
+
+input:focus{border-color:#00dfff}
+
+.secondary{
+ background:#173653;
+ border:1px solid #39618a;
+}
+
+.note{
+ color:#829bb6;
+ text-align:center;
+ font-size:12px;
+ line-height:1.7;
+ margin-top:20px;
+}
+
+/* SCANNING PANEL */
+
+.scanner{
+ background:#0b1a2d;
+ border:1px solid #17628c;
+ border-radius:14px;
+ padding:20px;
+ box-shadow:0 0 25px #00cfff22;
+}
+
+.section-title{
+ color:#42dfff;
+ font-size:13px;
+ letter-spacing:2px;
+}
+
+.radar{
+ height:130px;
+ margin:20px 0;
+ border:1px solid #174a70;
+ border-radius:9px;
+ background:
+ linear-gradient(#102c46 1px,transparent 1px),
+ linear-gradient(90deg,#102c46 1px,transparent 1px);
+ background-size:20px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.circle{
+ width:105px;
+ height:105px;
+ border:1px solid #00eaff;
+ border-radius:50%;
+ box-shadow:0 0 20px #00dfff55;
+ position:relative;
+}
+
+.circle:before{
+ content:"";
+ position:absolute;
+ inset:17px;
+ border:1px solid #00dfff;
+ border-radius:50%;
+}
+
+.circle:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:50%;
+ background:conic-gradient(
+ from 0deg,transparent 70%,#00dfff66
+ );
+ animation:rotate 2s linear infinite;
+}
+
+@keyframes rotate{
+ to{transform:rotate(360deg)}
+}
+
+.laser{
+ position:absolute;
+ width:100%;
+ height:2px;
+ background:#00eaff;
+ box-shadow:0 0 15px #00eaff;
+ animation:laser 1.5s linear infinite;
+}
+
+@keyframes laser{
+ 0%{top:0}
+ 100%{top:100%}
+}
+
+.scan-status{
+ text-align:center;
+ color:#42dfff;
+ font-size:12px;
+ margin:15px 0;
+ min-height:16px;
+}
+
+.progress{
+ height:9px;
+ background:#24364c;
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.progress-fill{
+ height:100%;
+ width:0;
+ background:#00dfff;
+ box-shadow:0 0 15px #00dfff;
+ transition:width .1s;
+}
+
+.percentage{
+ color:#42dfff;
+ font-size:12px;
+ text-align:right;
+ margin-top:8px;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+ background:#091729;
+ border:1px solid #17466a;
+ border-radius:14px;
+ padding:17px;
+ margin-top:18px;
+}
+
+.dash-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:18px;
+}
+
+.dash-heading h3{
+ color:#42dfff;
+ font-size:15px;
+ margin:0;
+}
+
+.live{
+ color:#35e8a6;
+ font-size:10px;
+ animation:blink 1s infinite;
+}
+
+@keyframes blink{
+ 50%{opacity:.3}
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+}
+
+.stat{
+ background:#10233b;
+ border:1px solid #1c4263;
+ padding:13px 5px;
+ border-radius:8px;
+ text-align:center;
+}
+
+.stat strong{
+ display:block;
+ color:#48dfff;
+ font-size:16px;
+}
+
+.stat small{
+ color:#8ba9c7;
+ font-size:9px;
+}
+
+.graph-title{
+ color:#58cfff;
+ font-size:11px;
+ margin:20px 0 9px;
+ letter-spacing:1px;
+}
+
+.graph{
+ height:90px;
+ border:1px solid #19405e;
+ border-radius:8px;
+ overflow:hidden;
+ background-color:#091a2d;
+ background-image:
+ linear-gradient(#15334c 1px,transparent 1px),
+ linear-gradient(90deg,#15334c 1px,transparent 1px);
+ background-size:20px 20px;
+}
+
+.graph svg{width:100%;height:100%}
+
+.wave{
+ fill:none;
+ stroke:#00dcff;
+ stroke-width:2.5;
+ stroke-dasharray:8 5;
+ animation:wave 3s linear infinite;
+ filter:drop-shadow(0 0 5px #00dfff);
+}
+
+.purple{
+ stroke:#a66cff;
+ animation-duration:5s;
+}
+
+@keyframes wave{
+ to{stroke-dashoffset:-100}
+}
+
+.circuit{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+}
+
+.circuit span{
+ background:#10233b;
+ border:1px solid #19466a;
+ padding:12px 3px;
+ text-align:center;
+ border-radius:8px;
+ color:#a5c6df;
+ font-size:10px;
+}
+
+.circuit b{
+ display:block;
+ color:#35e8a6;
+ font-size:19px;
+ margin-bottom:5px;
+}
+
+.system-message{
+ background:#10243a;
+ border-left:3px solid #00dfff;
+ padding:13px;
+ margin-top:17px;
+ border-radius:7px;
+ color:#8dcde9;
+ font-size:11px;
+ line-height:1.6;
+}
+
+/* FINAL REPORT */
+
+.report{
+ display:none;
+ background:#101e32;
+ border:1px solid #23708e;
+ border-radius:14px;
+ padding:20px;
+ margin-top:18px;
+}
+
+.report h3{
+ color:#42dfff;
+ margin-top:0;
+}
+
+.report-score{
+ font-size:45px;
+ color:#42dfff;
+ font-weight:bold;
+ margin:12px 0;
+}
+
+.report-status{
+ font-size:18px;
+ margin-bottom:15px;
+}
+
+.report-tip{
+ background:#091729;
+ padding:14px;
+ border-radius:8px;
+ color:#b7cce1;
+ font-size:13px;
+ line-height:1.7;
+}
+
+.back{
+ width:100%;
+ margin-top:20px;
+ background:#173653;
+ border:1px solid #39618a;
+}
+
+@media(max-width:430px){
+ .stats{gap:5px}
+ .stat strong{font-size:13px}
+ .stat small{font-size:8px}
+ h1{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1: WELCOME -->
+
+<div class="screen active" id="welcome">
+
+ <div class="panel center">
+
+  <div class="logo">🛡️</div>
+
+  <h1>CYBER SECURITY TESTER</h1>
+
+  <div class="subtitle">
+   SMART PASSWORD SECURITY ANALYZER
+  </div>
+
+  <div class="credit">
+   PRESENTED BY<br>
+   HAMZA SATTI
+  </div>
+
+  <div class="about">
+   <h2>ABOUT THE PROJECT</h2>
+
+   Cyber Security Tester is a computer-based
+   educational project designed to demonstrate
+   password security and cybersecurity concepts.
+
+   <br><br>
+
+   It analyzes password characteristics,
+   evaluates password strength and provides
+   recommendations to improve password safety.
+
+   <br><br>
+
+   This project demonstrates how programming,
+   logical conditions and digital security
+   work together in our everyday lives.
+  </div>
+
+  <div class="features">
+   ◈ Smart Password Analysis<br>
+   ◈ Animated Cyber Security Scanner<br>
+   ◈ Digital Monitoring Dashboard<br>
+   ◈ Password Strength Report<br>
+   ◈ Security Recommendations
+  </div>
+
+  <button class="main-button" id="start">
+   ▶ START PROJECT
+  </button>
+
+  <div class="footer">
+   SCIENCE EXHIBITION 2026<br>
+   MADE BY HAMZA SATTI
+  </div>
+
+ </div>
+</div>
+
+
+<!-- SCREEN 2: PASSWORD ENTRY -->
+
+<div class="screen" id="entry">
+
+ <div class="panel">
+
+  <div class="center">
+   <div class="logo" style="font-size:42px">🔐</div>
+   <h1>SECURITY PORTAL</h1>
+   <div class="subtitle">
+    PASSWORD ANALYSIS SYSTEM
+   </div>
+  </div>
+
+  <br>
+
+  <label>ENTER A SAMPLE PASSWORD</label>
+
+  <div class="inputbox">
+
+   <input id="password"
+    type="password"
+    placeholder="Enter your sample password"
+    autocomplete="off">
+
+   <button class="secondary" id="toggle">
+    SHOW
+   </button>
+
+  </div>
+
+  <button class="main-button" id="analyze">
+   ⚡ ANALYZE PASSWORD
+  </button>
+
+  <div class="note">
+   Enter a sample password to begin security analysis.
+   <br><br>
+   Use sample passwords only. Your entry is
+   analyzed locally and is not transmitted.
+  </div>
+
+  <div class="footer">
+   MADE BY HAMZA SATTI
+  </div>
+
+ </div>
+</div>
+
+
+<!-- SCREEN 3: SCANNING AND RESULTS -->
+
+<div class="screen" id="scanning">
+
+ <div class="center" style="margin-bottom:20px">
+  <div class="logo" style="font-size:40px">🛡️</div>
+  <h1 style="font-size:22px">CYBER COMMAND CENTER</h1>
+  <div class="subtitle">
+   ADVANCED SECURITY ANALYSIS SYSTEM
+  </div>
+ </div>
+
+ <!-- SCANNER -->
+
+ <div class="scanner">
+
+  <div class="section-title">
+   ◈ PASSWORD SECURITY SCANNER
+  </div>
+
+  <div class="radar">
+   <div class="circle"></div>
+   <div class="laser"></div>
+  </div>
+
+  <div class="scan-status" id="scanStatus">
+   INITIALIZING SECURITY SCAN...
+  </div>
+
+  <div class="progress">
+   <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="percentage" id="percentage">0%</div>
+
+ </div>
+
+
+ <!-- CYBER DASHBOARD -->
+
+ <div class="dashboard">
+
+  <div class="dash-heading">
+   <h3>⚡ CYBER SECURITY DASHBOARD</h3>
+   <span class="live">● LIVE SIMULATION</span>
+  </div>
+
+  <div class="stats">
+
+   <div class="stat">
+    <strong>ACTIVE</strong>
+    <small>SECURITY STATUS</small>
+   </div>
+
+   <div class="stat">
+    <strong>256-BIT</strong>
+    <small>SECURITY CONCEPT</small>
+   </div>
+
+   <div class="stat">
+    <strong>LOCAL</strong>
+    <small>ANALYSIS MODE</small>
+   </div>
+
+  </div>
+
+  <div class="graph-title">
+   ◈ DIGITAL SIGNAL MONITOR
+  </div>
+
+  <div class="graph">
+   <svg viewBox="0 0 600 100" preserveAspectRatio="none">
+    <path class="wave"
+     d="M0 60 L35 60 L50 20 L65 90 L85 60
+     L120 60 L140 35 L155 75 L175 60
+     L220 60 L240 10 L260 90 L280 60
+     L320 60 L345 35 L365 80 L385 60
+     L425 60 L445 15 L465 90 L485 60
+     L530 60 L550 35 L570 75 L600 60"/>
+   </svg>
+  </div>
+
+  <div class="graph-title">
+   ◈ NETWORK DATA ACTIVITY
+  </div>
+
+  <div class="graph">
+   <svg viewBox="0 0 600 100" preserveAspectRatio="none">
+
+    <path class="wave"
+     d="M0 80 Q40 15 80 60 T160 40
+     T240 80 T320 15 T400 60
+     T480 25 T560 80 T640 30"/>
+
+    <path class="wave purple"
+     d="M0 40 Q40 90 80 35 T160 70
+     T240 20 T320 60 T400 30
+     T480 80 T560 35 T640 65"/>
+
+   </svg>
+  </div>
+
+  <div class="graph-title">
+   ◈ SECURITY PROTECTION MODULES
+  </div>
+
+  <div class="circuit">
+
+   <span><b>✓</b>FIREWALL</span>
+   <span><b>✓</b>ENCRYPTION</span>
+   <span><b>✓</b>PROTECTION</span>
+
+  </div>
+
+  <div class="system-message">
+   SYSTEM MESSAGE: Local password analysis is active.
+   Graphs and network signals are simulated visualizations.
+   No real network scanning is performed.
+  </div>
+
+ </div>
+
+
+ <!-- RESULT ONLY AFTER SCAN -->
+
+ <div class="report" id="report">
+
+  <h3>◈ FINAL SECURITY REPORT</h3>
+
+  <div class="report-score" id="finalScore">
+   0/100
+  </div>
+
+  <div class="report-status" id="finalStatus"></div>
+
+  <div class="report-tip" id="finalTip"></div>
+
+ </div>
+
+ <button class="back" id="back">
+  ← RETURN TO PASSWORD PORTAL
+ </button>
+
+ <div class="footer">
+  MADE BY HAMZA SATTI
+ </div>
+
+</div>
+
+
+<script>
+
+// SCREEN NAVIGATION
+
+function openScreen(id){
+
+ document.querySelectorAll(".screen").forEach(screen=>{
+  screen.classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+
+ window.scrollTo(0,0);
+
+}
+
+document.getElementById("start").onclick=()=>{
+ openScreen("entry");
+};
+
+
+// PASSWORD VISIBILITY
+
+const password=document.getElementById("password");
+
+document.getElementById("toggle").onclick=()=>{
+
+ password.type=password.type==="password"?"text":"password";
+
+ document.getElementById("toggle").textContent=
+ password.type==="password"?"SHOW":"HIDE";
+
+};
+
+
+// PASSWORD ANALYSIS
+
+let currentScore=0;
+let advice=[];
+
+function analyzePassword(){
+
+ const p=password.value;
+
+ const common=[
+  "password","123456","12345678",
+  "qwerty","admin","letmein",
+  "welcome","password123"
+ ];
+
+ const tests={
+
+  length:p.length>=12,
+
+  upper:/[A-Z]/.test(p),
+
+  lower:/[a-z]/.test(p),
+
+  number:/[0-9]/.test(p),
+
+  special:/[^A-Za-z0-9]/.test(p),
+
+  common:p.length>0 &&
+   !common.includes(p.toLowerCase())
+
+ };
+
+ let score=0;
+
+ if(tests.length)score+=25;
+ if(tests.upper)score+=15;
+ if(tests.lower)score+=15;
+ if(tests.number)score+=15;
+ if(tests.special)score+=15;
+ if(tests.common)score+=15;
+
+ currentScore=score;
+
+ advice=[];
+
+ if(!tests.length)advice.push("Use at least 12 characters.");
+ if(!tests.upper)advice.push("Add uppercase letters.");
+ if(!tests.lower)advice.push("Add lowercase letters.");
+ if(!tests.number)advice.push("Include numbers.");
+ if(!tests.special)advice.push("Include special characters.");
+ if(!tests.common)advice.push("Avoid common passwords.");
+
+ return score;
+
+}
+
+
+function getStrength(score){
+
+ if(score<40)return "WEAK";
+ if(score<70)return "MODERATE";
+ if(score<90)return "STRONG";
+ return "VERY STRONG";
+
+}
+
+
+// START SCANNING
+
+let scanTimer=null;
+
+document.getElementById("analyze").onclick=()=>{
+
+ if(!password.value.trim()){
+  alert("Please enter a sample password first!");
+  password.focus();
+  return;
+ }
+
+ // Calculate score privately.
+ // Do not display it on the entry screen.
+
+ analyzePassword();
+
+ openScreen("scanning");
+
+ const fill=document.getElementById("progressFill");
+ const percent=document.getElementById("percentage");
+ const status=document.getElementById("scanStatus");
+ const report=document.getElementById("report");
+
+ report.style.display="none";
+ fill.style.width="0%";
+ percent.textContent="0%";
+
+ const messages=[
+  "INITIALIZING SECURITY SCAN...",
+  "CHECKING PASSWORD STRUCTURE...",
+  "ANALYZING CHARACTER PATTERNS...",
+  "CHECKING SECURITY REQUIREMENTS...",
+  "GENERATING SECURITY REPORT..."
+ ];
+
+ let progress=0;
+
+ clearInterval(scanTimer);
+
+ scanTimer=setInterval(()=>{
+
+  progress+=2;
+
+  fill.style.width=progress+"%";
+  percent.textContent=progress+"%";
+
+  const index=Math.min(
+   Math.floor(progress/22),4
+  );
+
+  status.textContent=messages[index];
+
+  if(progress>=100){
+
+   clearInterval(scanTimer);
+
+   status.textContent="✓ ANALYSIS COMPLETED";
+
+   document.getElementById("finalScore").textContent=
+    currentScore+"/100";
+
+   document.getElementById("finalStatus").textContent=
+    "PASSWORD STRENGTH: "+getStrength(currentScore);
+
+   document.getElementById("finalTip").textContent=
+    advice.length ? advice.join(" ") :
+    "All checklist conditions passed. Use a unique password and never reuse it.";
+
+   report.style.display="block";
+
+   report.scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+   });
+
+  }
+
+ },50);
+
+};
+
+
+// RETURN TO PASSWORD PORTAL
+
+document.getElementById("back").onclick=()=>{
+
+ clearInterval(scanTimer);
+
+ password.value="";
+ password.type="password";
+
+ document.getElementById("toggle").textContent="SHOW";
+
+ openScreen("entry");
+
+};
+
+</script>
+
+</body>
+</html>
